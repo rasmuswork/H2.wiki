@@ -1,4 +1,4 @@
-Domain controller
+**Domain controller**
 
 Gives you the ability to delegate user rights on your domain. This makes it much easier to control what user can access and what they can't. On top of that you can add GPO(Group Policy Objects) which gives a group of users special rules that you can delegate from the Windows server interface.
 
@@ -12,3 +12,14 @@ Installation of domain controller can be done in Windows server via the server i
 
 It is possible to automate a lot of this with powershell writing your own powershell script templates is highly recommended and will vastly increase the speed that you can set up servers, if you are working with virtual machines set up 2 machines at the same time, to save time.
 
+### ADDS
+
+Next we are going to setup ADDS, you can do this through the interface under install features or you can run a powershell script like this: `Install-WindowsFeature AD-Domain-Services` (ADDS installation) 
+ `Install-ADDSDomainController -InstallDns -Credential (Get-Credential "CORP\Administrator") -DomainName "corp.contoso.com"`
+
+Please note that this is only an example and should be edited to your own needs.
+Now we can set up DHCP which gives the user an IP without them having to do anything at all this is another server role that can be installed via the GUI.
+
+**Exclusion range**
+
+In your DHCP scope you can choose a range which is not given to the users or anyone, this can be useful in insuring things like printers always keep their static IP address, or locking users from using those IP's you have specified.
