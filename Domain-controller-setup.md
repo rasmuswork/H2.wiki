@@ -20,6 +20,13 @@ Next we are going to setup ADDS, you can do this through the interface under ins
 Please note that this is only an example and should be edited to your own needs.
 Now we can set up DHCP which gives the user an IP without them having to do anything at all this is another server role that can be installed via the GUI.
 
-**Exclusion range**
+### **Exclusion range**
 
 In your DHCP scope you can choose a range which is not given to the users or anyone, this can be useful in insuring things like printers always keep their static IP address, or locking users from using those IP's you have specified.
+
+File server should be set up separate without all the permissions of the domain controllers, here we can share folders to users and ensure that every user has their own drive. We should set up mirrored drive at least for redundancy and insuring that data does not get deleted easily. backing up data is a whole science in itself and is something we can keep working on. It depends on what level of security we need but as a bare minimum a mirrored drive and a backup is enough.
+
+Access based enumeration should be on which makes it so the users can only see the folders they are given access to.
+
+OU = organizational unit, used to organize things like users, groups and computers and can be used to assign group policies. useful for when you need to make sure of the best practice rules.
+
